@@ -1,0 +1,9 @@
+{% autoescape off %}¡Hola!
+
+{% block content %}{% endblock content %}
+
+Un saludo,
+{{ current_site.name }}
+
+Este correo se ha enviado automáticamente; no hace falta que respondas.
+{% endautoescape %}

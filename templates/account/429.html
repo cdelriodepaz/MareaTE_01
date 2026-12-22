@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+
+{% block title %}Espera un momento — Civitas Virtualis{% endblock %}
+
+{% block extra_css %}{% include 'account/_auth_styles.html' %}{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card" style="text-align: center;">
+        <i class="bi bi-hourglass-split" style="font-size: 2.5rem; color: var(--gris); display: block; margin-bottom: 1rem;"></i>
+        <h1 class="auth-title">Espera un momento</h1>
+        <p class="auth-subtitle">
+            Has hecho varios intentos seguidos. Para proteger las cuentas,
+            hay que esperar unos minutos antes de pedir otro código.
+        </p>
+        <div class="auth-notice" style="text-align: left;">
+            <i class="bi bi-envelope me-1"></i>
+            Si ya pediste un código, probablemente esté en tu correo. Mira también en <strong>spam</strong>.
+        </div>
+        <a href="{% url 'account_login' %}" class="auth-btn" style="display: block; text-decoration: none;">Volver a iniciar sesión</a>
+    </div>
+</div>
+{% endblock %}

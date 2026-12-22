@@ -1,0 +1,63 @@
+{% extends 'layout.html' %}
+{% comment %}
+Página común para "introduce el código". La usan confirm_login_code.html
+y confirm_email_verification_code.html, que solo rellenan los bloques.
+Variables que pasa allauth: verify_form, email, can_resend, cancel_url,
+redirect_field.
+{% endcomment %}
+
+{% block extra_css %}{% include 'account/_auth_styles.html' %}{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1 class="auth-title">{% block heading %}{% endblock %}</h1>
+        <p class="auth-subtitle">
+            Te hemos enviado un código a <strong>{{ email }}</strong>.
+            Escríbelo aquí. Caduca a los 15 minutos.
+        </p>
+
+        <div class="auth-notice">
+            <i class="bi bi-info-circle me-1"></i>
+            Puedes abrir el correo en el móvil y escribir el código en esta pantalla.
+            Si no lo ves en la bandeja de entrada, mira en <strong>spam</strong> o <strong>promociones</strong>.
+        </div>
+
+        {% with form=verify_form %}{% include 'account/_form_errors.html' %}{% endwith %}
+
+        <form method="post" action="{% block action_url %}{% endblock %}">
+            {% csrf_token %}
+            <input type="text" name="code" class="auth-input auth-input-code"
+                   placeholder="XXXX-XXXX" autocomplete="one-time-code"
+                   autocapitalize="characters" spellcheck="false" autofocus required>
+            {{ redirect_field }}
+            <button type="submit" class="auth-btn">
+                <i class="bi bi-check2-circle me-2"></i>{% block submit_label %}Confirmar{% endblock %}
+            </button>
+        </form>
+
+        {% if can_resend %}
+        <form method="post" action="{% block resend_url %}{% endblock %}">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="resend">
+            {{ redirect_field }}
+            <button type="submit" class="auth-btn-secondary">
+                <i class="bi bi-arrow-repeat me-2"></i>Enviarme otro código
+            </button>
+        </form>
+        {% endif %}
+
+        <div class="auth-link">
+            {% if cancel_url %}
+                <a href="{{ cancel_url }}">Usar otro correo</a>
+            {% else %}
+                <form method="post" action="{% url 'account_logout' %}" class="d-inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{% block restart_url %}{% url 'account_login' %}{% endblock %}">
+                    <button type="submit" class="auth-link-button">Usar otro correo</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

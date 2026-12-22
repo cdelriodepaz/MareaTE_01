@@ -1,0 +1,8 @@
+{% extends "account/email/base_message.txt" %}
+{% block content %}{% autoescape off %}Alguien (probablemente tú) ha intentado entrar en {{ current_site.name }} con este correo, pero todavía no hay ninguna cuenta creada con él.
+
+Si quieres crearla, entra aquí:
+
+{{ signup_url }}
+
+Si no has sido tú, puedes ignorar este correo.{% endautoescape %}{% endblock content %}

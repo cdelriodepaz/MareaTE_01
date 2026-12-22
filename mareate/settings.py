@@ -45,9 +45,16 @@ INSTALLED_APPS = [
     "allauth.account",
     "allauth.headless",
     "tinymce",
+    "anymail",
 ]
 
 SITE_ID = 1
+SITE_NAME = config("SITE_NAME", default="Civitas Virtualis Salinas")
+SITE_DOMAIN = config("SITE_DOMAIN", default="localhost:8000")
+
+# Railway termina el HTTPS en su proxy y avisa con esta cabecera; sin esto
+# Django cree que la petición es http y los enlaces de los emails salen mal.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -114,9 +121,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "es"
 
-TIME_ZONE = "UTC"
+TIME_ZONE = "Europe/Madrid"
 
 USE_I18N = True
 
@@ -139,7 +146,42 @@ ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
 ACCOUNT_LOGIN_BY_CODE_ENABLED = True
 ACCOUNT_EMAIL_UNKNOWN_ACCOUNTS = True
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+# Tiempos del código: el valor por defecto de allauth para el login son
+# 3 minutos, demasiado poco si hay que ir al correo en otro dispositivo.
+ACCOUNT_LOGIN_BY_CODE_TIMEOUT = 15 * 60
+ACCOUNT_EMAIL_VERIFICATION_BY_CODE_TIMEOUT = 15 * 60
+ACCOUNT_LOGIN_BY_CODE_MAX_ATTEMPTS = 5
+
+# Sin contraseña no hay casilla de "recordarme": la sesión se mantiene
+# siempre, durante SESSION_COOKIE_AGE (60 días), y no al cerrar el navegador.
+ACCOUNT_SESSION_REMEMBER = True
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 60
+
+# El nombre del sitio ya va en el asunto de cada plantilla; sin esto
+# allauth añade delante "[example.com] ".
+ACCOUNT_EMAIL_SUBJECT_PREFIX = ""
+
+
+# Email
+# Railway bloquea el SMTP en los planes Free/Trial/Hobby, así que en
+# producción el correo sale por la API HTTPS del proveedor (django-anymail).
+# EMAIL_PROVIDER: "console" (desarrollo, el email sale en la terminal),
+# "brevo" o "resend". Cada proveedor necesita su EMAIL_API_KEY.
+EMAIL_PROVIDER = config("EMAIL_PROVIDER", default="console")
+DEFAULT_FROM_EMAIL = config(
+    "DEFAULT_FROM_EMAIL", default="Civitas Virtualis <no-responder@mareate.es>"
+)
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+
+if EMAIL_PROVIDER == "brevo":
+    EMAIL_BACKEND = "anymail.backends.brevo.EmailBackend"
+    ANYMAIL = {"BREVO_API_KEY": config("EMAIL_API_KEY")}
+elif EMAIL_PROVIDER == "resend":
+    EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
+    ANYMAIL = {"RESEND_API_KEY": config("EMAIL_API_KEY")}
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 AUTH_USER_MODEL = "cuentas.ParishUser"
 LOGIN_REDIRECT_URL = "/"

@@ -1,1 +1,1 @@
-Verifica tu cuenta en MareaTE
+{% autoescape off %}Verifica tu cuenta en {{ current_site.name }}{% endautoescape %}

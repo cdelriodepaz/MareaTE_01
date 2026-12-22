@@ -1,0 +1,8 @@
+{% extends 'account/_confirm_code_base.html' %}
+
+{% block title %}Verifica tu correo — Civitas Virtualis{% endblock %}
+{% block heading %}Verifica tu correo{% endblock %}
+{% block action_url %}{% url 'account_email_verification_sent' %}{% endblock %}
+{% block resend_url %}{% url 'account_email_verification_sent' %}{% endblock %}
+{% block submit_label %}Crear mi cuenta{% endblock %}
+{% block restart_url %}{% url 'account_signup' %}{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "account/email/base_message.txt" %}
+{% block content %}{% autoescape off %}Este es tu código para entrar en {{ current_site.name }}:
+
+    {{ code }}
+
+Escríbelo en la pantalla que tienes abierta. Caduca a los 15 minutos.
+
+Si no has intentado entrar, puedes ignorar este correo: nadie podrá acceder a tu cuenta sin este código.{% endautoescape %}{% endblock content %}

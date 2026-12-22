@@ -1,0 +1,10 @@
+{% extends "account/email/base_message.txt" %}
+{% block content %}{% autoescape off %}{% if code %}Este es tu código para verificar tu correo en {{ current_site.name }}:
+
+    {{ code }}
+
+Escríbelo en la pantalla que tienes abierta. Caduca a los 15 minutos.{% else %}Para confirmar tu correo en {{ current_site.name }}, abre este enlace:
+
+{{ activate_url }}{% endif %}
+
+Si no has sido tú, puedes ignorar este correo.{% endautoescape %}{% endblock content %}

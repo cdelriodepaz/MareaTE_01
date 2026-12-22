@@ -1,0 +1,8 @@
+{% extends 'account/_confirm_code_base.html' %}
+
+{% block title %}Introduce tu código — Civitas Virtualis{% endblock %}
+{% block heading %}Introduce tu código{% endblock %}
+{% block action_url %}{% url 'account_confirm_login_code' %}{% endblock %}
+{% block resend_url %}{% url 'account_confirm_login_code' %}{% endblock %}
+{% block submit_label %}Entrar{% endblock %}
+{% block restart_url %}{% url 'account_login' %}{% endblock %}

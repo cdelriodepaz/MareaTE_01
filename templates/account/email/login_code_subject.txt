@@ -1,1 +1,1 @@
-Tu código de acceso a MareaTE
+{% autoescape off %}Tu código de acceso a {{ current_site.name }}{% endautoescape %}

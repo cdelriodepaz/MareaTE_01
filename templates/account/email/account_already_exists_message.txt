@@ -1,0 +1,8 @@
+{% extends "account/email/base_message.txt" %}
+{% block content %}{% autoescape off %}Alguien (probablemente tú) ha intentado crear una cuenta en {{ current_site.name }} con este correo, pero ya tienes una.
+
+No necesitas contraseña: entra aquí, escribe tu correo y te enviaremos un código.
+
+{{ request.scheme }}://{{ request.get_host }}{% url 'account_login' %}
+
+Si no has sido tú, puedes ignorar este correo.{% endautoescape %}{% endblock content %}
