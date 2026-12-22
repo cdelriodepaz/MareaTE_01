@@ -134,6 +134,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = "static/"
+# Estáticos comunes a todo el proyecto (logo, favicon), fuera de las apps.
+STATICFILES_DIRS = [BASE_DIR / "static"]
 
 AUTHENTICATION_BACKENDS = [
     "django.contrib.auth.backends.ModelBackend",
@@ -170,7 +172,7 @@ ACCOUNT_EMAIL_SUBJECT_PREFIX = ""
 # "brevo" o "resend". Cada proveedor necesita su EMAIL_API_KEY.
 EMAIL_PROVIDER = config("EMAIL_PROVIDER", default="console")
 DEFAULT_FROM_EMAIL = config(
-    "DEFAULT_FROM_EMAIL", default="Civitas Virtualis <no-responder@mareate.es>"
+    "DEFAULT_FROM_EMAIL", default="Civitas Virtualis <no-responder@civitasvirtualis.es>"
 )
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
