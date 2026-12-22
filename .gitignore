@@ -221,5 +221,6 @@ __pycache__/
 .env
 db.sqlite3
 media/
-staticfiles/# Streamlit
+staticfiles/
+# Streamlit
 .streamlit/secrets.toml

@@ -11,8 +11,9 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
-import os
-from decouple import config
+
+import dj_database_url
+from decouple import Csv, config
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -24,7 +25,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = config("SECRET_KEY")
 DEBUG = config("DEBUG", default=False, cast=bool)
 
-ALLOWED_HOSTS = []
+# Dominios desde los que se sirve la web, separados por comas.
+# En Railway: ALLOWED_HOSTS=civitasvirtualis.es,www.civitasvirtualis.es
+ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="localhost,127.0.0.1", cast=Csv())
+# Railway pone su dominio público (xxx.up.railway.app) en esta variable.
+RAILWAY_PUBLIC_DOMAIN = config("RAILWAY_PUBLIC_DOMAIN", default="")
+if RAILWAY_PUBLIC_DOMAIN:
+    ALLOWED_HOSTS.append(RAILWAY_PUBLIC_DOMAIN)
+
+# Sin esto, Django rechaza los formularios (login, admin) enviados por HTTPS
+# desde un dominio que no sea localhost.
+CSRF_TRUSTED_ORIGINS = [
+    f"https://{host}" for host in ALLOWED_HOSTS if host not in ("localhost", "127.0.0.1")
+]
 
 
 # Application definition
@@ -96,11 +109,14 @@ WSGI_APPLICATION = "mareate.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+# En local, SQLite. En Railway, PostgreSQL: el servicio de Postgres da la
+# variable DATABASE_URL y dj-database-url la convierte en esta configuración.
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
 }
 
 
@@ -194,8 +210,6 @@ AUTH_USER_MODEL = "cuentas.ParishUser"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
 
-MEDIA_URL = "/media/"
-MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
 TINYMCE_DEFAULT_CONFIG = {
     "height": 360,
@@ -207,4 +221,61 @@ TINYMCE_DEFAULT_CONFIG = {
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+
+# Almacenamiento de archivos
+# - Estáticos (CSS, logo): WhiteNoise, comprimidos y con hash en el nombre.
+#   (STATICFILES_STORAGE ya no existe en Django 6: se ignoraba sin avisar.)
+# - Subidos por usuarios (audios del coro, imágenes de avisos): en local, la
+#   carpeta media/. En Railway el disco se borra en cada despliegue, así que van
+#   a un Bucket (S3). Los buckets de Railway son privados: django-storages
+#   genera enlaces firmados que caducan, y S3 admite peticiones por rangos,
+#   que es lo que necesita el reproductor de audio de Safari en el iPhone.
+AWS_STORAGE_BUCKET_NAME = config("AWS_S3_BUCKET_NAME", default="")
+
+if AWS_STORAGE_BUCKET_NAME:
+    MEDIA_STORAGE = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": AWS_STORAGE_BUCKET_NAME,
+            "endpoint_url": config("AWS_ENDPOINT_URL"),
+            "access_key": config("AWS_ACCESS_KEY_ID"),
+            "secret_key": config("AWS_SECRET_ACCESS_KEY"),
+            "region_name": config("AWS_DEFAULT_REGION", default="auto"),
+            "addressing_style": config("AWS_S3_URL_STYLE", default="virtual"),
+            "querystring_auth": True,
+            "querystring_expire": 60 * 60 * 6,
+            "file_overwrite": False,
+            "default_acl": None,
+        },
+    }
+    MEDIA_URL = "/media/"  # no se usa: las URLs las genera el bucket
+else:
+    MEDIA_STORAGE = {"BACKEND": "django.core.files.storage.FileSystemStorage"}
+    MEDIA_URL = "/media/"
+    MEDIA_ROOT = BASE_DIR / "media"
+
+STORAGES = {
+    "default": MEDIA_STORAGE,
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+# Si falta un estático en el manifiesto, servirlo sin hash en vez de dar un
+# error 500 (y que los tests funcionen sin ejecutar collectstatic).
+WHITENOISE_MANIFEST_STRICT = False
+
+
+# Producción (DEBUG=False)
+if not DEBUG:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    ACCOUNT_DEFAULT_HTTP_PROTOCOL = "https"
+
+# Que los errores salgan en los logs de Railway. Por defecto, con DEBUG=False
+# Django no escribe los errores 500 en la consola.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "root": {"handlers": ["console"], "level": "WARNING"},
+}
