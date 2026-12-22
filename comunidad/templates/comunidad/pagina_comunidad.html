@@ -291,7 +291,7 @@
                         {% if parish.mass_schedule %}
                         <div class="info-item">
                             <i class="bi bi-clock"></i>
-                            <span>{{ parish.mass_schedule }}</span>
+                            <span>{{ parish.mass_schedule|linebreaksbr }}</span>
                         </div>
                         {% endif %}
 
@@ -337,7 +337,7 @@
                             </span>
                         {% endif %}
                         <p style="font-size: 0.9rem; color: var(--gris); line-height: 1.7;">
-                            {{ parish.pilgrim_info }}
+                            {{ parish.pilgrim_info|linebreaksbr }}
                         </p>
                     </div>
                 </div>
