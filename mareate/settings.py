@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
+import sys
 from pathlib import Path
 
 import dj_database_url
@@ -254,19 +255,27 @@ else:
     MEDIA_URL = "/media/"
     MEDIA_ROOT = BASE_DIR / "media"
 
+# Los tests no ejecutan collectstatic, y el almacenamiento con manifiesto
+# necesita los archivos recopilados para calcular el hash de cada uno.
+TESTING = len(sys.argv) > 1 and sys.argv[1] == "test"
+
 STORAGES = {
     "default": MEDIA_STORAGE,
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        "BACKEND": (
+            "django.contrib.staticfiles.storage.StaticFilesStorage"
+            if TESTING
+            else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        ),
     },
 }
-# Si falta un estático en el manifiesto, servirlo sin hash en vez de dar un
-# error 500 (y que los tests funcionen sin ejecutar collectstatic).
+# Si a un estático le falta su entrada en el manifiesto, servirlo sin hash en
+# vez de dar un error 500.
 WHITENOISE_MANIFEST_STRICT = False
 
 
 # Producción (DEBUG=False)
-if not DEBUG:
+if not DEBUG and not TESTING:
     # Railway no documenta que redirija http -> https; lo hace Django, que sabe
     # si la petición original era https por SECURE_PROXY_SSL_HEADER.
     SECURE_SSL_REDIRECT = True
