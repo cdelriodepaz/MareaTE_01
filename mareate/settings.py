@@ -267,6 +267,9 @@ WHITENOISE_MANIFEST_STRICT = False
 
 # Producción (DEBUG=False)
 if not DEBUG:
+    # Railway no documenta que redirija http -> https; lo hace Django, que sabe
+    # si la petición original era https por SECURE_PROXY_SSL_HEADER.
+    SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     ACCOUNT_DEFAULT_HTTP_PROTOCOL = "https"
