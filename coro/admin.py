@@ -1,31 +1,25 @@
 from django.contrib import admin
-from . import models
+
+from mareate.admin_parroquia import ParroquiaAdminMixin
+
+from .models import Project, Song, VoiceTrack
 
 
-class ProjectAdmin(admin.ModelAdmin):
-    def get_queryset(self, request):
-        qs = super().get_queryset(request)
-        if request.user.is_superuser:
-            return qs
-        return qs.filter(parish=request.user.parish)
+@admin.register(Project)
+class ProjectAdmin(ParroquiaAdminMixin, admin.ModelAdmin):
+    parish_path = "parish"
+    parish_field = "parish"
+    list_display = ("name", "date", "parish")
 
 
-class ProjectAdmin(admin.ModelAdmin):
-    def get_queryset(self, request):
-        qs = super().get_queryset(request)
-        if request.user.is_superuser:
-            return qs
-        return qs.filter(project__parish=request.user.parish)
+@admin.register(Song)
+class SongAdmin(ParroquiaAdminMixin, admin.ModelAdmin):
+    parish_path = "project__parish"
+    list_display = ("title", "project", "order")
+    list_filter = ("project",)
 
 
-class VoiceTrackAdmin(admin.ModelAdmin):
-    def get_queryset(self, request):
-        qs = super().get_queryset(request)
-        if request.user.is_superuser:
-            return qs
-        return qs.filter(song__project__parish=request.user.parish)
-
-
-admin.site.register(models.Project, ProjectAdmin)
-admin.site.register(models.Song, ProjectAdmin)
-admin.site.register(models.VoiceTrack, VoiceTrackAdmin)
+@admin.register(VoiceTrack)
+class VoiceTrackAdmin(ParroquiaAdminMixin, admin.ModelAdmin):
+    parish_path = "song__project__parish"
+    list_display = ("instrument", "song")

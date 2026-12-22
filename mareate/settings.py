@@ -49,6 +49,10 @@ INSTALLED_APPS = [
 ]
 
 SITE_ID = 1
+
+# La web es de una sola parroquia: su slug decide qué se muestra en la portada
+# y adónde apuntan los menús. El modelo sigue admitiendo varias parroquias.
+PARROQUIA_SLUG = config("PARROQUIA_SLUG", default="salinas")
 SITE_NAME = config("SITE_NAME", default="Civitas Virtualis Salinas")
 SITE_DOMAIN = config("SITE_DOMAIN", default="localhost:8000")
 
@@ -80,6 +84,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "comunidad.context_processors.parroquia_principal",
             ],
         },
     },
@@ -134,6 +139,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = "static/"
+# Estáticos comunes a todo el proyecto (logo, favicon), fuera de las apps.
+STATICFILES_DIRS = [BASE_DIR / "static"]
 
 AUTHENTICATION_BACKENDS = [
     "django.contrib.auth.backends.ModelBackend",
@@ -170,7 +177,7 @@ ACCOUNT_EMAIL_SUBJECT_PREFIX = ""
 # "brevo" o "resend". Cada proveedor necesita su EMAIL_API_KEY.
 EMAIL_PROVIDER = config("EMAIL_PROVIDER", default="console")
 DEFAULT_FROM_EMAIL = config(
-    "DEFAULT_FROM_EMAIL", default="Civitas Virtualis <no-responder@mareate.es>"
+    "DEFAULT_FROM_EMAIL", default="Civitas Virtualis <no-responder@civitasvirtualis.es>"
 )
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 

@@ -1,0 +1,238 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}Qué es Civitas Virtualis — Salinas{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cv-hero {
+        padding: 8rem 1.5rem 3.5rem;
+        text-align: center;
+    }
+
+    .cv-hero img {
+        width: 84px;
+        height: 84px;
+        margin-bottom: 1.5rem;
+    }
+
+    .cv-eyebrow {
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--mar);
+        margin-bottom: 1rem;
+    }
+
+    .cv-hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.4rem, 6vw, 4rem);
+        color: var(--roca);
+        line-height: 1.1;
+        margin-bottom: 1.2rem;
+    }
+
+    .cv-hero p {
+        max-width: 560px;
+        margin: 0 auto;
+        color: var(--gris);
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+
+    .cv-section {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem;
+    }
+
+    .cv-section h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        color: var(--roca);
+        margin-bottom: 1rem;
+    }
+
+    .cv-section p {
+        color: #4B5260;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+    }
+
+    .cv-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .cv-card {
+        background: white;
+        border-radius: 10px;
+        padding: 1.4rem;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+
+    .cv-card .bi {
+        font-size: 1.5rem;
+        color: var(--mar);
+    }
+
+    .cv-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.15rem;
+        color: var(--roca);
+        margin: 0.6rem 0 0.4rem;
+    }
+
+    .cv-card p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin: 0;
+        color: var(--gris);
+    }
+
+    .cv-card-soon {
+        background: transparent;
+        border: 1.5px dashed #cfcac0;
+        box-shadow: none;
+    }
+
+    .cv-card-soon .bi {
+        color: var(--gris);
+    }
+
+    .cv-badge {
+        display: inline-block;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--gris);
+        border: 1px solid #cfcac0;
+        border-radius: 20px;
+        padding: 0.1rem 0.55rem;
+        margin-left: 0.4rem;
+        vertical-align: middle;
+    }
+
+    .cv-mareate {
+        background: var(--roca);
+        color: #E7E4DC;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-top: 1rem;
+    }
+
+    .cv-mareate h2 {
+        color: white;
+    }
+
+    .cv-mareate p {
+        color: #C9CCD6;
+    }
+
+    .cv-mareate a {
+        color: var(--espuma);
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .cv-admin-note {
+        max-width: 760px;
+        margin: 0 auto;
+        background: #fff7e6;
+        border-left: 3px solid #d97706;
+        border-radius: 0 6px 6px 0;
+        padding: 0.9rem 1.1rem;
+        font-size: 0.9rem;
+        color: #7c4a03;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+    <section class="cv-hero">
+        <img src="{% static 'img/logo/civitas-marca.svg' %}" alt="">
+        <p class="cv-eyebrow">Parroquia de Salinas</p>
+        <h1>Civitas Virtualis</h1>
+        <p>La vida de la parroquia de Salinas, también en internet: avisos, ensayos del coro e información práctica, en un solo sitio.</p>
+    </section>
+
+    {% if falta_parroquia and request.user.is_staff %}
+    <div class="cv-admin-note" role="status">
+        <strong>Nota para administradores:</strong> todavía no hay una parroquia activa con el slug
+        «{{ PARROQUIA_SLUG }}». Créala en el <a href="/admin/comunidad/parish/add/">admin</a> y esta portada
+        pasará a ser su página.
+    </div>
+    {% endif %}
+
+    <section class="cv-section">
+        <h2>Qué es</h2>
+        <p>
+            <em>Civitas Virtualis</em> («la ciudad virtual», en latín) es la plataforma digital de la parroquia
+            de Salinas. No sustituye a nada de lo que pasa en la iglesia: lo acompaña. Sirve para que los avisos
+            lleguen a todos, para que el coro pueda ensayar en casa y para que quien llegue de fuera encuentre
+            lo que necesita.
+        </p>
+        <p>
+            Para entrar no hace falta contraseña: escribes tu correo y te llega un código.
+        </p>
+    </section>
+
+    <section class="cv-section">
+        <h2>Lo que puedes hacer ya</h2>
+        <div class="cv-grid">
+            <div class="cv-card">
+                <i class="bi bi-megaphone" aria-hidden="true"></i>
+                <h3>Avisos</h3>
+                <p>Las noticias y convocatorias de la parroquia, siempre a mano.</p>
+            </div>
+            <div class="cv-card">
+                <i class="bi bi-music-note-beamed" aria-hidden="true"></i>
+                <h3>Coro</h3>
+                <p>Cada canto con la pista de tu voz para ensayarlo en casa. El tiempo juntos queda para cantar.</p>
+            </div>
+            <div class="cv-card">
+                <i class="bi bi-clock" aria-hidden="true"></i>
+                <h3>Información práctica</h3>
+                <p>Horarios de misa, dirección y contacto de la parroquia.</p>
+            </div>
+            <div class="cv-card">
+                <i class="bi bi-signpost-split" aria-hidden="true"></i>
+                <h3>Peregrinos</h3>
+                <p>Lo que necesita saber quien pasa por Salinas haciendo el Camino.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cv-section">
+        <h2>Lo que viene</h2>
+        <div class="cv-grid">
+            <div class="cv-card cv-card-soon">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <h3>Formación <span class="cv-badge">Próximamente</span></h3>
+                <p>Catequesis, guías de oración y materiales litúrgicos para toda la comunidad.</p>
+            </div>
+            <div class="cv-card cv-card-soon">
+                <i class="bi bi-chat-heart" aria-hidden="true"></i>
+                <h3>Lo que la parroquia pida</h3>
+                <p>La plataforma crecerá con lo que la comunidad necesite. Si tienes una idea, cuéntanosla en la parroquia.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cv-section">
+        <div class="cv-mareate">
+            <h2>Una iniciativa de MareaTE</h2>
+            <p>
+                Civitas Virtualis nace dentro de <a href="https://mareate.es">MareaTE</a>, la comunidad de
+                emprendimiento colaborativo de Salinas. La hacemos gente del pueblo, y su código es abierto:
+                cualquiera puede verlo y mejorarlo.
+            </p>
+            <a href="https://github.com/cdelriodepaz/MareaTE_01">Ver el código <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </section>
+
+{% endblock %}

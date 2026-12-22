@@ -1,6 +1,7 @@
 {% extends 'layout.html' %}
+{% load static %}
 
-{% block title %}{{ parish.name }} — MareaTE{% endblock %}
+{% block title %}{{ parish.name }} — Civitas Virtualis{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -91,6 +92,7 @@
     }
 
     .pilgrim-badge {
+        align-self: flex-start;
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
@@ -149,6 +151,115 @@
         color: var(--gris);
         text-align: center;
     }
+
+    .section-btn-soon {
+        cursor: default;
+        opacity: 0.75;
+    }
+
+    .section-btn-soon:hover {
+        border-color: transparent;
+        color: var(--roca);
+        transform: none;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .soon-badge {
+        margin-top: 0.6rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--gris);
+        border: 1px solid #d6d3cc;
+        border-radius: 20px;
+        padding: 0.15rem 0.6rem;
+    }
+
+    /* ÚLTIMOS AVISOS */
+    .ultimos-avisos {
+        padding: 3rem 0 1rem;
+    }
+
+    .ultimos-avisos h2,
+    .civitas-band h2 {
+        font-family: 'Playfair Display', serif;
+        color: var(--roca);
+        font-size: 1.5rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .aviso-item {
+        display: block;
+        background: white;
+        border-radius: 10px;
+        padding: 1.1rem 1.3rem;
+        margin-bottom: 0.8rem;
+        text-decoration: none;
+        color: var(--roca);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .aviso-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        color: var(--roca);
+    }
+
+    .aviso-fecha {
+        font-size: 0.75rem;
+        color: var(--gris);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+
+    .aviso-titulo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+    }
+
+    .ver-todos {
+        color: var(--color-parroquia);
+        font-weight: 500;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    /* BANDA CIVITAS VIRTUALIS */
+    .civitas-band {
+        padding: 3rem 0 1rem;
+    }
+
+    .civitas-band-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem;
+        background: white;
+        border-radius: 12px;
+        padding: 1.8rem 2rem;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .civitas-band-inner img {
+        width: 56px;
+        height: 56px;
+        flex-shrink: 0;
+    }
+
+    .civitas-band-text {
+        flex: 1 1 320px;
+    }
+
+    .civitas-band-text h2 {
+        margin-bottom: 0.3rem;
+    }
+
+    .civitas-band-text p {
+        color: var(--gris);
+        margin: 0;
+        line-height: 1.6;
+    }
 </style>
 {% endblock %}
 
@@ -180,7 +291,7 @@
                         {% if parish.mass_schedule %}
                         <div class="info-item">
                             <i class="bi bi-clock"></i>
-                            <span>{{ parish.mass_schedule }}</span>
+                            <span>{{ parish.mass_schedule|linebreaksbr }}</span>
                         </div>
                         {% endif %}
 
@@ -226,7 +337,7 @@
                             </span>
                         {% endif %}
                         <p style="font-size: 0.9rem; color: var(--gris); line-height: 1.7;">
-                            {{ parish.pilgrim_info }}
+                            {{ parish.pilgrim_info|linebreaksbr }}
                         </p>
                     </div>
                 </div>
@@ -242,20 +353,13 @@
             <div class="row g-3 justify-content-center">
 
                 <div class="col-6 col-md-4">
-                    <a href="/{{ parish.slug }}/avisos/"" class="section-btn">
+                    <a href="/{{ parish.slug }}/avisos/" class="section-btn">
                         <i class="bi bi-people"></i>
                         <span class="section-title">Comunidad</span>
                         <span class="section-desc">Avisos, noticias y vida parroquial</span>
                     </a>
                 </div>
 
-                <div class="col-6 col-md-4">
-                    <a href="/{{ parish.slug }}/formacion/" class="section-btn">
-                        <i class="bi bi-book"></i>
-                        <span class="section-title">Formación</span>
-                        <span class="section-desc">Catequesis y materiales de fe</span>
-                    </a>
-                </div>
 
                 <div class="col-6 col-md-4">
                     <a href="/{{ parish.slug }}/coro/" class="section-btn">
@@ -265,6 +369,45 @@
                     </a>
                 </div>
 
+                <div class="col-6 col-md-4">
+                    <div class="section-btn section-btn-soon" aria-disabled="true">
+                        <i class="bi bi-book"></i>
+                        <span class="section-title">Formación</span>
+                        <span class="section-desc">Catequesis y materiales de fe</span>
+                        <span class="soon-badge">Próximamente</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ÚLTIMOS AVISOS -->
+    {% if ultimos_avisos %}
+    <section class="ultimos-avisos">
+        <div class="container" style="max-width: 760px;">
+            <h2>Últimos avisos</h2>
+            {% for aviso in ultimos_avisos %}
+                <a href="/{{ parish.slug }}/avisos/{{ aviso.id }}/" class="aviso-item">
+                    <div class="aviso-fecha">{{ aviso.date|date:"j \d\e F" }}</div>
+                    <div class="aviso-titulo">{{ aviso.title }}</div>
+                </a>
+            {% endfor %}
+            <a href="/{{ parish.slug }}/avisos/" class="ver-todos">Ver todos los avisos <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- CIVITAS VIRTUALIS -->
+    <section class="civitas-band">
+        <div class="container" style="max-width: 760px;">
+            <div class="civitas-band-inner">
+                <img src="{% static 'img/logo/civitas-marca.svg' %}" alt="">
+                <div class="civitas-band-text">
+                    <h2>¿Qué es Civitas Virtualis?</h2>
+                    <p>La plataforma digital de la parroquia: quiénes la hacemos, qué puedes hacer ya y lo que viene.</p>
+                </div>
+                <a href="{% url 'civitas_virtualis' %}" class="ver-todos">Conocer el proyecto <i class="bi bi-arrow-right"></i></a>
             </div>
         </div>
     </section>
