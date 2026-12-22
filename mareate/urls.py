@@ -23,7 +23,9 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", views.pagina_principal),
+    path("", views.pagina_principal, name="inicio"),
+    # Antes que comunidad.urls: si no, "<slug>/" se quedaría esta dirección.
+    path("civitas-virtualis/", views.civitas_virtualis, name="civitas_virtualis"),
     path("<slug:slug>/coro/", include("coro.urls")),
     path("cuentas/", include("cuentas.urls")),
     path("formacion/", include("formacion.urls")),

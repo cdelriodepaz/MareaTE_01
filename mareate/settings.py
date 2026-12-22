@@ -49,6 +49,10 @@ INSTALLED_APPS = [
 ]
 
 SITE_ID = 1
+
+# La web es de una sola parroquia: su slug decide qué se muestra en la portada
+# y adónde apuntan los menús. El modelo sigue admitiendo varias parroquias.
+PARROQUIA_SLUG = config("PARROQUIA_SLUG", default="salinas")
 SITE_NAME = config("SITE_NAME", default="Civitas Virtualis Salinas")
 SITE_DOMAIN = config("SITE_DOMAIN", default="localhost:8000")
 
@@ -80,6 +84,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "comunidad.context_processors.parroquia_principal",
             ],
         },
     },

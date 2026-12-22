@@ -90,7 +90,13 @@
             <div class="collapse navbar-collapse" id="navMenu">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link btn btn-sm px-3" style="background-color: var(--mar); color: white; border-radius: 4px;" href="/#parroquias">Parroquias</a>
+                        <a class="nav-link" href="/{{ PARROQUIA_SLUG }}/avisos/">Avisos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/{{ PARROQUIA_SLUG }}/coro/">Coro</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'civitas_virtualis' %}">Qué es Civitas Virtualis</a>
                     </li>
                     {% if request.user.is_authenticated %}
                         <li class="nav-item">
@@ -116,7 +122,7 @@
 
     <!-- FOOTER -->
     <footer class="text-center py-4 mt-5">
-        <p>Civitas Virtualis Salinas · Una iniciativa de MareaTE · Código abierto · <a href="#">MIT License</a></p>
+        <p>Civitas Virtualis Salinas · Una iniciativa de <a href="https://mareate.es">MareaTE</a> · Código abierto · <a href="https://github.com/cdelriodepaz/MareaTE_01">MIT License</a></p>
     </footer>
 
     <!-- Bootstrap JS -->

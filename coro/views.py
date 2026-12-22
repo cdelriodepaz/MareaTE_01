@@ -18,7 +18,7 @@ def choir_mainPage(request, slug):
 @login_required
 def choir_projectPage(request, slug, project_id):
     parish = get_object_or_404(Parish, slug=slug)
-    project = get_object_or_404(Project, id=project_id)
+    project = get_object_or_404(Project, id=project_id, parish=parish)
     songs = Song.objects.filter(project=project).order_by("order")
     return render(
         request,

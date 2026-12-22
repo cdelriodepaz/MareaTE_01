@@ -1,8 +1,21 @@
+from django.conf import settings
 from django.shortcuts import render
+
 from comunidad.models import Parish
+from comunidad.views import render_pagina_comunidad
 
 
-# Create your views here.
 def pagina_principal(request):
-    parishes = Parish.objects.filter(active=True)
-    return render(request, "pagina_principal.html", {"parishes": parishes})
+    """La portada es la página de la parroquia de la web (PARROQUIA_SLUG).
+
+    Si esa parroquia aún no existe en la base de datos (instalación nueva),
+    se muestra la página de Civitas Virtualis con un aviso para el admin.
+    """
+    parish = Parish.objects.filter(slug=settings.PARROQUIA_SLUG, active=True).first()
+    if parish is None:
+        return render(request, "civitas_virtualis.html", {"falta_parroquia": True})
+    return render_pagina_comunidad(request, parish)
+
+
+def civitas_virtualis(request):
+    return render(request, "civitas_virtualis.html")
