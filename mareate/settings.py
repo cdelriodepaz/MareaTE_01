@@ -76,6 +76,9 @@ LEGAL = {
     "nif": config("LEGAL_NIF", default=""),
     "direccion": config("LEGAL_DIRECCION", default=""),
     "email": config("LEGAL_EMAIL", default=""),
+    # Opcional: inscripción registral del titular (art. 10 LSSI), p. ej.
+    # "Registro de Asociaciones del Principado de Asturias, n.º 12738".
+    "registro": config("LEGAL_REGISTRO", default=""),
     "actualizado": "24 de diciembre de 2026",
 }
 SITE_NAME = config("SITE_NAME", default="Civitas Virtualis Salinas")
