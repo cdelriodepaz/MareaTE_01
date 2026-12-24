@@ -19,3 +19,15 @@ def pagina_principal(request):
 
 def civitas_virtualis(request):
     return render(request, "civitas_virtualis.html")
+
+
+def privacidad(request):
+    return render(request, "legal/privacidad.html")
+
+
+def aviso_legal(request):
+    return render(request, "legal/aviso_legal.html")
+
+
+def cookies(request):
+    return render(request, "legal/cookies.html")

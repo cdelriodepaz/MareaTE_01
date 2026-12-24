@@ -28,6 +28,14 @@
             </button>
         </form>
 
+        <p class="auth-legal">
+            Usamos tu correo solo para darte acceso a la web y enviarte el código; no lo cedemos a nadie.
+            Responsable: {{ LEGAL.responsable|default:"[Responsable]" }}. Puedes acceder a tus datos,
+            corregirlos o borrarlos cuando quieras. Más información en la
+            <a href="{% url 'privacidad' %}">política de privacidad</a>.
+            Si tienes menos de 14 años, necesitas el permiso de tu padre, madre o tutor.
+        </p>
+
     </div>
 </div>
 {% endblock %}

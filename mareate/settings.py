@@ -67,6 +67,17 @@ SITE_ID = 1
 # La web es de una sola parroquia: su slug decide qué se muestra en la portada
 # y adónde apuntan los menús. El modelo sigue admitiendo varias parroquias.
 PARROQUIA_SLUG = config("PARROQUIA_SLUG", default="salinas")
+
+# Datos del responsable de la web para los textos legales (privacidad, aviso
+# legal). Se rellenan con variables de entorno; mientras falte alguno, las
+# páginas legales muestran un aviso a los administradores.
+LEGAL = {
+    "responsable": config("LEGAL_RESPONSABLE", default=""),
+    "nif": config("LEGAL_NIF", default=""),
+    "direccion": config("LEGAL_DIRECCION", default=""),
+    "email": config("LEGAL_EMAIL", default=""),
+    "actualizado": "24 de diciembre de 2026",
+}
 SITE_NAME = config("SITE_NAME", default="Civitas Virtualis Salinas")
 SITE_DOMAIN = config("SITE_DOMAIN", default="localhost:8000")
 

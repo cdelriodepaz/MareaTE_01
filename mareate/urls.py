@@ -27,6 +27,9 @@ urlpatterns = [
     path("", views.pagina_principal, name="inicio"),
     # Antes que comunidad.urls: si no, "<slug>/" se quedaría esta dirección.
     path("civitas-virtualis/", views.civitas_virtualis, name="civitas_virtualis"),
+    path("privacidad/", views.privacidad, name="privacidad"),
+    path("aviso-legal/", views.aviso_legal, name="aviso_legal"),
+    path("cookies/", views.cookies, name="cookies"),
     path("<slug:slug>/coro/", include("coro.urls")),
     path("cuentas/", include("cuentas.urls")),
     path("formacion/", include("formacion.urls")),

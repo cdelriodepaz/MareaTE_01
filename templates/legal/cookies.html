@@ -1,0 +1,31 @@
+{% extends 'legal/_base.html' %}
+
+{% block title %}Política de cookies — Civitas Virtualis{% endblock %}
+
+{% block legal %}
+<h1>Política de cookies</h1>
+<p class="actualizado">Última actualización: {{ LEGAL.actualizado }}</p>
+
+<p>
+    Esta web solo usa <strong>cookies técnicas</strong>, imprescindibles para que funcione: mantener tu
+    sesión iniciada y proteger los formularios. No usamos cookies de analítica, de publicidad ni de
+    terceros, y la web no carga recursos de otros servidores. Por eso no te pedimos que aceptes
+    cookies: las técnicas están exentas de consentimiento (art. 22.2 LSSI).
+</p>
+
+<div class="tabla-scroll">
+<table>
+    <thead><tr><th>Cookie</th><th>Para qué sirve</th><th>Duración</th></tr></thead>
+    <tbody>
+        <tr><td><code>sessionid</code></td><td>Mantener tu sesión iniciada después de confirmar el código.</td><td>60 días, o hasta que cierres sesión</td></tr>
+        <tr><td><code>csrftoken</code></td><td>Proteger los formularios frente a envíos falsificados desde otras webs.</td><td>1 año</td></tr>
+        <tr><td><code>messages</code></td><td>Mostrar avisos de un solo uso, como «te hemos enviado un código».</td><td>Hasta que se muestra el aviso</td></tr>
+    </tbody>
+</table>
+</div>
+
+<p>
+    Puedes borrar o bloquear las cookies desde la configuración de tu navegador. Si bloqueas
+    <code>sessionid</code> o <code>csrftoken</code>, no podrás iniciar sesión.
+</p>
+{% endblock %}

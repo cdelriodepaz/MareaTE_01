@@ -1,0 +1,76 @@
+{% extends 'layout.html' %}
+
+{% block extra_css %}
+<style>
+    .legal {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 7rem 1.5rem 2rem;
+        color: #3F4452;
+        line-height: 1.75;
+    }
+
+    .legal h1 {
+        font-family: 'Playfair Display', serif;
+        color: var(--roca);
+        font-size: 2.2rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .legal .actualizado {
+        color: var(--gris);
+        font-size: 0.85rem;
+        margin-bottom: 2rem;
+    }
+
+    .legal h2 {
+        font-family: 'Playfair Display', serif;
+        color: var(--roca);
+        font-size: 1.3rem;
+        margin: 2rem 0 0.6rem;
+    }
+
+    .legal table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        margin: 0.8rem 0 1rem;
+    }
+
+    .legal th,
+    .legal td {
+        text-align: left;
+        padding: 0.55rem 0.6rem;
+        border-bottom: 1px solid #e5e2da;
+        vertical-align: top;
+    }
+
+    .legal .tabla-scroll {
+        overflow-x: auto;
+    }
+
+    .legal-aviso-admin {
+        background: #fff7e6;
+        border-left: 3px solid #d97706;
+        border-radius: 0 6px 6px 0;
+        padding: 0.9rem 1.1rem;
+        font-size: 0.9rem;
+        color: #7c4a03;
+        margin-bottom: 2rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<article class="legal">
+    {% if LEGAL_INCOMPLETO and request.user.is_staff %}
+    <div class="legal-aviso-admin" role="status">
+        <strong>Nota para administradores:</strong> faltan datos del responsable. Defínelos en
+        las variables <code>LEGAL_RESPONSABLE</code>, <code>LEGAL_NIF</code>,
+        <code>LEGAL_DIRECCION</code> y <code>LEGAL_EMAIL</code>. Mientras tanto se muestran
+        entre corchetes.
+    </div>
+    {% endif %}
+    {% block legal %}{% endblock %}
+</article>
+{% endblock %}

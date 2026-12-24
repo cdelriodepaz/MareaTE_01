@@ -1,0 +1,82 @@
+{% extends 'legal/_base.html' %}
+
+{% block title %}Política de privacidad — Civitas Virtualis{% endblock %}
+
+{% block legal %}
+<h1>Política de privacidad</h1>
+<p class="actualizado">Última actualización: {{ LEGAL.actualizado }}</p>
+
+<p>
+    En Civitas Virtualis tratamos los mínimos datos posibles: para usar la web basta con tu
+    correo electrónico. Aquí te explicamos qué hacemos con él, conforme al Reglamento General
+    de Protección de Datos (RGPD) y a la Ley Orgánica 3/2018 (LOPDGDD).
+</p>
+
+<h2>Quién es el responsable</h2>
+<p>
+    {{ LEGAL.responsable|default:"[Nombre o razón social del responsable]" }}<br>
+    NIF: {{ LEGAL.nif|default:"[NIF]" }}<br>
+    Dirección: {{ LEGAL.direccion|default:"[Dirección postal]" }}<br>
+    Correo de contacto: {{ LEGAL.email|default:"[Correo de contacto]" }}
+</p>
+
+<h2>Qué datos tratamos</h2>
+<ul>
+    <li><strong>Tu correo electrónico</strong>, para crear tu cuenta y enviarte los códigos de acceso.</li>
+    <li><strong>Un nombre de usuario</strong> que se genera a partir de tu correo. No te pedimos tu nombre real.</li>
+    <li>Si gestionas contenidos de la parroquia, <strong>la parroquia a la que estás asociado</strong> y lo que publiques (avisos, materiales del coro).</li>
+    <li><strong>Datos técnicos</strong> imprescindibles: las cookies de sesión descritas en la
+        <a href="{% url 'cookies' %}">política de cookies</a> y los registros del servidor (dirección IP,
+        fecha y página visitada), que se usan solo para la seguridad y para resolver errores.</li>
+</ul>
+<p>No usamos herramientas de analítica, publicidad ni redes sociales, ni elaboramos perfiles.</p>
+
+<h2>Para qué y con qué base legal</h2>
+<ul>
+    <li><strong>Darte acceso a la web</strong> (enviarte el código, mantener tu sesión y mostrarte las
+        zonas como el coro): es necesario para prestarte el servicio que pides al registrarte
+        (art. 6.1.b RGPD).</li>
+    <li><strong>Mantener la web segura</strong> (limitar intentos de acceso, revisar errores): interés
+        legítimo en proteger la web y a sus usuarios (art. 6.1.f RGPD).</li>
+</ul>
+<p>
+    Tener una cuenta en la web de una parroquia puede revelar tu vinculación con ella. Por eso
+    tratamos tu correo solo para lo descrito aquí, no lo usamos para enviarte comunicaciones que
+    no hayas pedido y nunca lo cedemos a terceros.
+</p>
+
+<h2>Quién más puede acceder a los datos</h2>
+<p>Nadie, salvo los proveedores que necesitamos para que la web funcione, que actúan como encargados del tratamiento:</p>
+<div class="tabla-scroll">
+<table>
+    <thead><tr><th>Proveedor</th><th>Para qué</th><th>Dónde</th></tr></thead>
+    <tbody>
+        <tr><td>Brevo (Sendinblue SAS)</td><td>Enviar los correos con el código de acceso</td><td>Unión Europea (Francia)</td></tr>
+        <tr><td>Railway Corporation</td><td>Alojar la web, la base de datos y los archivos</td><td>[Región de los servidores en Railway] · Empresa con sede en EE. UU.: [garantía para la transferencia internacional según su acuerdo de tratamiento de datos]</td></tr>
+    </tbody>
+</table>
+</div>
+<p>No hay otras cesiones, salvo obligación legal.</p>
+
+<h2>Cuánto tiempo los guardamos</h2>
+<ul>
+    <li><strong>Tu cuenta y tu correo:</strong> mientras tengas cuenta. Si pides que la borremos, se elimina.</li>
+    <li><strong>Los códigos de acceso:</strong> caducan a los 15 minutos y solo sirven una vez.</li>
+    <li><strong>La sesión:</strong> hasta que cierres sesión o, como máximo, 60 días.</li>
+</ul>
+
+<h2>Tus derechos</h2>
+<p>
+    Puedes pedir en cualquier momento acceder a tus datos, corregirlos, borrarlos, oponerte a su
+    tratamiento, limitarlo o llevártelos (portabilidad). Escríbenos a
+    {{ LEGAL.email|default:"[Correo de contacto]" }} desde el correo de tu cuenta. Si crees que no hemos
+    atendido bien tu petición, puedes reclamar ante la Agencia Española de Protección de Datos
+    (<a href="https://www.aepd.es">www.aepd.es</a>).
+</p>
+
+<h2>Menores de edad</h2>
+<p>
+    Si tienes menos de 14 años, necesitas el consentimiento de tu padre, madre o tutor legal para
+    registrarte (art. 7 LOPDGDD).
+</p>
+{% endblock %}
