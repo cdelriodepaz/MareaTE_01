@@ -15,6 +15,7 @@ from pathlib import Path
 
 import dj_database_url
 from decouple import Csv, config
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -25,6 +26,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = config("SECRET_KEY")
 DEBUG = config("DEBUG", default=False, cast=bool)
+
+# True cuando se ejecuta "python manage.py test".
+TESTING = len(sys.argv) > 1 and sys.argv[1] == "test"
 
 # Dominios desde los que se sirve la web, separados por comas.
 # En Railway: ALLOWED_HOSTS=civitasvirtualis.es,www.civitasvirtualis.es
@@ -126,13 +130,24 @@ WSGI_APPLICATION = "mareate.wsgi.application"
 
 # En local, SQLite. En Railway, PostgreSQL: el servicio de Postgres da la
 # variable DATABASE_URL y dj-database-url la convierte en esta configuración.
-DATABASES = {
-    "default": dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
-        conn_max_age=600,
-        conn_health_checks=True,
+DATABASE_URL = config("DATABASE_URL", default="")
+if DATABASE_URL:
+    DATABASES = {
+        "default": dj_database_url.parse(
+            DATABASE_URL, conn_max_age=600, conn_health_checks=True
+        )
+    }
+elif DEBUG or TESTING:
+    DATABASES = {
+        "default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}
+    }
+else:
+    # En producción no se cae a SQLite sin avisar: en Railway su archivo se
+    # borra en cada despliegue y se perderían todos los datos.
+    raise ImproperlyConfigured(
+        "Falta DATABASE_URL. En Railway, añade un servicio PostgreSQL y define "
+        "DATABASE_URL=${{Postgres.DATABASE_URL}} en las variables de la web."
     )
-}
 
 
 # Password validation
@@ -272,9 +287,8 @@ else:
     MEDIA_ROOT = BASE_DIR / "media"
 
 # Los tests no ejecutan collectstatic, y el almacenamiento con manifiesto
-# necesita los archivos recopilados para calcular el hash de cada uno.
-TESTING = len(sys.argv) > 1 and sys.argv[1] == "test"
-
+# necesita los archivos recopilados para calcular el hash de cada uno
+# (TESTING se define arriba, junto a DEBUG).
 STORAGES = {
     "default": MEDIA_STORAGE,
     "staticfiles": {
