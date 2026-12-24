@@ -26,6 +26,13 @@ class PaginasLegalesTests(TestCase):
         for nombre in ("privacidad", "aviso_legal", "cookies"):
             self.assertContains(resp, f'href="{reverse(nombre)}"')
 
+    @override_settings(LEGAL=LEGAL_COMPLETO)
+    def test_sin_aviso_a_admin_si_estan_los_datos(self):
+        admin = ParishUser.objects.create_superuser("root", "root@x.es", "x")
+        self.client.force_login(admin)
+        resp = self.client.get(reverse("privacidad"))
+        self.assertNotContains(resp, "LEGAL_RESPONSABLE")
+
     def test_login_informa_y_enlaza_privacidad(self):
         resp = self.client.get(reverse("account_login"))
         self.assertContains(resp, f'href="{reverse("privacidad")}"')
@@ -45,7 +52,9 @@ class PaginasLegalesTests(TestCase):
         self.assertContains(resp, "Si nos escribes")
         self.assertContains(resp, "cuenta de Gmail")
 
+    @override_settings(LEGAL={**LEGAL_COMPLETO, "responsable": "", "nif": ""})
     def test_aviso_a_admin_si_faltan_datos(self):
+        # Fija sus propios datos: no puede depender de las LEGAL_* del .env.
         admin = ParishUser.objects.create_superuser("root", "root@x.es", "x")
         self.client.force_login(admin)
         resp = self.client.get(reverse("privacidad"))
