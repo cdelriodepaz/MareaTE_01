@@ -20,6 +20,7 @@ from django.urls import path, include
 from . import views
 from django.conf import settings
 from django.conf.urls.static import static
+from django.views.generic import RedirectView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -30,6 +31,11 @@ urlpatterns = [
     path("cuentas/", include("cuentas.urls")),
     path("formacion/", include("formacion.urls")),
     path("", include("comunidad.urls")),
+    # El registro es el mismo paso que entrar: /accounts/signup/ lleva al login.
+    path(
+        "accounts/signup/",
+        RedirectView.as_view(pattern_name="account_login", query_string=True),
+    ),
     path("accounts/", include("allauth.urls")),
     path("tinymce/", include("tinymce.urls")),
 ]

@@ -23,6 +23,7 @@ redirect_field.
             Si no lo ves en la bandeja de entrada, mira en <strong>spam</strong> o <strong>promociones</strong>.
         </div>
 
+        {% include 'account/_messages.html' %}
         {% with form=verify_form %}{% include 'account/_form_errors.html' %}{% endwith %}
 
         <form method="post" action="{% block action_url %}{% endblock %}">

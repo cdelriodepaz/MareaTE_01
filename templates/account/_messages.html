@@ -1,0 +1,7 @@
+{% if messages %}
+    {% for message in messages %}
+        {% if message.level_tag == "error" %}
+        <div class="auth-errors" role="alert">{{ message }}</div>
+        {% endif %}
+    {% endfor %}
+{% endif %}

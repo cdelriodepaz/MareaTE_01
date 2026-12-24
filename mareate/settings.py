@@ -170,6 +170,8 @@ ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
 ACCOUNT_LOGIN_BY_CODE_ENABLED = True
 ACCOUNT_EMAIL_UNKNOWN_ACCOUNTS = True
+# Entrar y registrarse en un solo paso (ver cuentas/forms.py).
+ACCOUNT_FORMS = {"login": "cuentas.forms.EntrarOCrearForm"}
 
 # Tiempos del código: el valor por defecto de allauth para el login son
 # 3 minutos, demasiado poco si hay que ir al correo en otro dispositivo.
