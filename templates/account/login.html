@@ -1,20 +1,21 @@
 {% extends 'layout.html' %}
 
-{% block title %}Iniciar sesión — Civitas Virtualis{% endblock %}
+{% block title %}Entrar — Civitas Virtualis{% endblock %}
 
 {% block extra_css %}{% include 'account/_auth_styles.html' %}{% endblock %}
 
 {% block content %}
 <div class="auth-container">
     <div class="auth-card">
-        <h1 class="auth-title">Iniciar sesión</h1>
+        <h1 class="auth-title">Entrar</h1>
         <p class="auth-subtitle">Escribe tu correo y te enviaremos un código para entrar. No necesitas contraseña.</p>
 
         <div class="auth-notice">
             <i class="bi bi-info-circle me-1"></i>
-            <strong>¿Primera vez?</strong> Antes de entrar tienes que <a href="{% url 'account_signup' %}" style="color: var(--mar);">crear tu cuenta</a>.
+            <strong>¿Primera vez?</strong> No tienes que hacer nada más: al confirmar el código se crea tu cuenta.
         </div>
 
+        {% include 'account/_messages.html' %}
         {% include 'account/_form_errors.html' %}
 
         <form method="post" action="{% url 'account_login' %}">
@@ -27,9 +28,6 @@
             </button>
         </form>
 
-        <div class="auth-link">
-            ¿No tienes cuenta? <a href="{% url 'account_signup' %}">Regístrate aquí</a>
-        </div>
     </div>
 </div>
 {% endblock %}
