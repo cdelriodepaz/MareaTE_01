@@ -9,7 +9,8 @@ LEGAL_COMPLETO = {
     "responsable": "Asociación de Prueba",
     "nif": "G00000000",
     "direccion": "C/ Ejemplo, 1, Salinas",
-    "email": "contacto@ejemplo.es",
+    "email": "contacto@gmail.com",
+    "registro": "Registro de Asociaciones de Prueba, n.º 1",
     "actualizado": "1 de enero de 2027",
 }
 
@@ -36,6 +37,13 @@ class PaginasLegalesTests(TestCase):
         self.assertContains(resp, "Asociación de Prueba")
         self.assertContains(resp, "G00000000")
         self.assertNotContains(resp, "[NIF]")
+        self.assertContains(resp, "Registro de Asociaciones de Prueba")
+
+    @override_settings(LEGAL=LEGAL_COMPLETO)
+    def test_privacidad_explica_el_correo_de_contacto(self):
+        resp = self.client.get(reverse("privacidad"))
+        self.assertContains(resp, "Si nos escribes")
+        self.assertContains(resp, "cuenta de Gmail")
 
     def test_aviso_a_admin_si_faltan_datos(self):
         admin = ParishUser.objects.create_superuser("root", "root@x.es", "x")

@@ -15,6 +15,7 @@
 <p>
     {{ LEGAL.responsable|default:"[Nombre o razón social del titular]" }}<br>
     NIF: {{ LEGAL.nif|default:"[NIF]" }}<br>
+    {% if LEGAL.registro %}Inscripción: {{ LEGAL.registro }}<br>{% endif %}
     Dirección: {{ LEGAL.direccion|default:"[Dirección postal]" }}<br>
     Correo de contacto: {{ LEGAL.email|default:"[Correo de contacto]" }}
 </p>
